@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>What if you… five Shorts</title>
+<meta name="claude:search" content="Five vertical 3D cartoon Shorts side by side, each playable in place with its title under it: The mop, The stick dance, The basket, The kitchen table and Grandma's secret. A preview wall for a What if you YouTube Shorts channel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#111,#f5f5f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 clamp(15px,1.5vw,20px)/1.25 "Baloo 2",system-ui,sans-serif;min-height:100vh;display:grid;align-items:center}
+main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.2vw,20px);padding:clamp(12px,2vw,32px);max-width:1700px;margin:auto;width:100%}
+figure{margin:0}video{display:block;width:100%;aspect-ratio:9/16;background:#000;border-radius:14px}
+figcaption{padding:10px 2px 0;text-align:center}
+@media(max-width:760px){main{grid-template-columns:repeat(5,68vw);overflow-x:auto;scroll-snap-type:x mandatory}figure{scroll-snap-align:center}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap"></head><body><main>
+<figure><video id="v1" src="1.mp4" controls playsinline preload="metadata"></video><figcaption>The mop</figcaption></figure>
+<figure><video id="v2" src="2.mp4" controls playsinline preload="metadata"></video><figcaption>The stick dance</figcaption></figure>
+<figure><video id="v3" src="3.mp4" controls playsinline preload="metadata"></video><figcaption>The basket</figcaption></figure>
+<figure><video id="v4" src="4.mp4" controls playsinline preload="metadata"></video><figcaption>The kitchen table</figcaption></figure>
+<figure><video id="v5" src="5.mp4" controls playsinline preload="metadata"></video><figcaption>Grandma’s secret</figcaption></figure>
+</main><script>{const a=[...document.querySelectorAll('video')];a.forEach(v=>v.addEventListener('play',()=>a.forEach(o=>o!==v&&o.pause())))}</script></body></html>

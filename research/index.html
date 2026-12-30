@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What If skyline</title>
+<meta name="claude:search" content="A live 3D city at dusk where every tower is a YouTube channel that makes animated What If You stories. Taller towers make more money. Teal towers started in 2026 and show views. Tap a tower to see the channel, its biggest video and which agent found it. Also called a niche map or channel leaderboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#fff3e6;--soft:#e2c3cf;--gold:#ffcf5c;--teal:#4fe0cf;--panel:#3a1f49;--line:#ffffff2b}
+*{box-sizing:border-box;min-width:0}body{color-scheme:dark;margin:0;background:#2a1539;color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+#city{position:relative;height:min(74vh,760px);min-height:460px;overflow:hidden;background:linear-gradient(#2a1539,#7a2f63 48%,#f0795b 82%,#ffb36b)}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.top{position:absolute;inset:0 0 auto;padding:18px 20px;pointer-events:none}h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0;font-weight:800;max-width:20ch;text-wrap:balance}
+.top p{margin:8px 0 0;max-width:44ch}#hd{width:fit-content;max-width:100%}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:8px}.key i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px}
+.lab{position:absolute;left:0;top:0;transform-origin:50% 100%;text-align:center;font-size:13px;line-height:1.2;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #1d0b2b,0 0 8px #1d0b2b}.lab b{display:block;font-size:15px}
+.w{max-width:1240px;margin:auto;padding:28px 20px}#rep{display:none;background:var(--ink);color:#2a1539}#rep h2{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;max-width:24ch;text-wrap:balance}#rep .lead{max-width:66ch;font-size:18px;margin:0 0 24px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}.three h3{font-size:20px;margin:0 0 8px;line-height:1.2}.three ol,.three ul{margin:0;padding:0;list-style:none}.three li{border-top:1px solid #2a153930;padding:9px 0;display:flex;justify-content:space-between;gap:12px}.three li b{white-space:nowrap}.three p{margin:0 0 8px}
+h2{font-size:26px;margin:0 0 4px}.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:none;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:#2a1539}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;cursor:pointer}.row b{font-size:17px}.row .n{font-weight:800;font-size:18px;text-align:right}.row small{color:var(--soft);font-size:14px}.row.on{background:#ffffff14;padding-inline:10px}
+.new .n{color:var(--teal)}.pay .n{color:var(--gold)}a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#team{display:flex;flex-wrap:wrap;gap:6px 20px;margin:6px 0 0;font-size:14px;color:var(--soft)}#team b{color:var(--ink)}
+</style></head><body>
+<div id="city"><canvas id="c" aria-label="3D skyline of channels"></canvas><div id="labs"></div><div class="top"><div id="hd"><h1 id="h">Every tower is a What If channel</h1><p id="sub">The swarm is searching. Towers rise the moment a channel is found.</p><div class="key"><span><i style="background:var(--gold)"></i>Ad money, last 28 days (vidIQ estimate)</span><span><i style="background:var(--teal)"></i>Started in 2026: total views</span></div></div></div></div>
+<section id="rep"><div class="w"><h2 id="rh"></h2><p class="lead" id="rl"></p><div class="three" id="rt"></div></div></section>
+<div class="w"><h2 id="cnt">Channels</h2><div id="team"></div><div class="tabs" id="tabs"><button data-k="pay" aria-pressed="true">Making money</button><button data-k="new" aria-pressed="false">Started in 2026</button></div><div id="list"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{const $=i=>document.getElementById(i),sh=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':''+(n||0),val=t=>t.isNew?sh(t.views)+' views':t.money==null?sh(t.views)+' views':'$'+(t.money>=1e3?(t.money/1e3).toFixed(t.money>=1e4?0:1)+'K':t.money);
+const el=(g,c,x)=>{const e=document.createElement(g);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let T=[],kind='pay',sel=null;const M=new Map(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S,cam,R,G,ang=.55,drag=null,moved=0,ray;const labs=$('labs');
+const spot=i=>{let x=0,z=0,d=1,m=1,k=0;for(;;){while(2*x*d<m){if(k++===i)return [x,z];x+=d}while(2*z*d<m){if(k++===i)return [x,z];z+=d}d=-d;m++}};
+function tex(base,lit){const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,64,128);for(let y=5;y<124;y+=10)for(let x=5;x<58;x+=11){g.fillStyle=Math.random()<.62?lit:'#00000038';g.fillRect(x,y,6,6)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+function boot(){try{R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true})}catch(e){return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));S=new THREE.Scene();S.fog=new THREE.Fog(0xb8505f,70,170);cam=new THREE.PerspectiveCamera(42,1,.1,400);G=new THREE.Group();S.add(G);
+ S.add(new THREE.HemisphereLight(0xffd9c2,0x5b2a5e,1));const d=new THREE.DirectionalLight(0xffc48a,1.1);d.position.set(-30,40,20);S.add(d);
+ const gr=new THREE.Mesh(new THREE.CircleGeometry(90,64),new THREE.MeshLambertMaterial({color:0x4a2454}));gr.rotation.x=-Math.PI/2;G.add(gr);const gd=new THREE.GridHelper(150,50,0x8a4a78,0x6b3565);gd.position.y=.02;G.add(gd);ray=new THREE.Raycaster();
+ const c=$('c');c.onpointerdown=e=>{drag=e.clientX;moved=0};window.addEventListener('pointermove',e=>{if(drag==null)return;ang+=(e.clientX-drag)*.006;moved+=Math.abs(e.clientX-drag);drag=e.clientX});window.addEventListener('pointerup',()=>{drag=null});
+ c.onclick=e=>{if(moved>6)return;const r=c.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const h=ray.intersectObjects([...M.values()].map(x=>x.m))[0];if(h){const t=h.object.userData.t;kind=t.isNew?'new':'pay';pick(t.h)}};
+ const size=()=>{const r=$('city').getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()};const ro=new ResizeObserver(size);ro.observe($('city'));size();requestAnimationFrame(loop)}
+const TX={};function sync(){if(!S)return;const mx=k=>Math.max(1,...T.filter(t=>!!t.isNew===k).map(t=>k?t.views:t.money||0));const mp=mx(false),mn=mx(true);let a=0,b=0;const keep=new Set(T.map(t=>t.h));
+ for(const [h,o] of M)if(!keep.has(h)){G.remove(o.m);o.l.remove();M.delete(h)}
+ for(const t of T){let o=M.get(t.h);const [x,z]=spot(t.isNew?b++:a++);if(!o){const k=t.isNew?'n':'p';TX[k]??=tex(t.isNew?'#1f9d95':'#e9a93a',t.isNew?'#d8fffa':'#fff3c9');const tx=TX[k].clone();tx.needsUpdate=true;const m=new THREE.Mesh(new THREE.BoxGeometry(2.5,1,2.5),new THREE.MeshLambertMaterial({map:tx,transparent:true}));m.scale.y=.05;G.add(m);const l=el('div','lab');labs.append(l);o={m,l,y:.05,tx};M.set(t.h,o)}
+  o.t=t;o.m.userData.t=t;o.px=(t.isNew?16:-16)+x*3.3;o.pz=z*3.3;o.goal=Math.max(.5,22*Math.sqrt((t.isNew?t.views/mn:(t.money||0)/mp)));o.m.material.opacity=t.ok?1:.62;o.tx.repeat.set(1,Math.max(1,Math.round(o.goal/5)));o.l.replaceChildren(el('b','',val(t)),el('span','',t.name))}
+ const rank=k=>T.filter(t=>!!t.isNew===k).sort((p,q)=>k?q.views-p.views:(q.money||0)-(p.money||0)).map(t=>t.h);const big=new Set([...rank(false).slice(0,innerWidth<600?3:5),...rank(true).slice(0,innerWidth<600?2:4)]);for(const [h,o] of M)o.big=big.has(h)}
+function loop(){requestAnimationFrame(loop);if(!still&&drag==null)ang+=.0014;const r=$('city').getBoundingClientRect(),n=cam.aspect<.8?92:70;cam.position.set(Math.sin(ang)*n,27,Math.cos(ang)*n);cam.lookAt(0,cam.aspect<.8?18:17,0);const v=new THREE.Vector3(),hd=$('hd').getBoundingClientRect(),used=[];
+ const L=[...M.values()];for(const o of L){o.y+=(o.goal-o.y)*.06;o.m.scale.y=o.y;o.m.position.set(o.px,o.y/2,o.pz);o.m.material.emissive.setHex(sel===o.t.h?0x774466:0)}
+ for(const o of L.sort((p,q)=>(q.t.h===sel)-(p.t.h===sel)||q.y-p.y)){let on=o.big||o.t.h===sel;if(on){v.set(o.px,o.y+.8,o.pz).project(cam);const x=(v.x+1)/2*r.width,y=(1-v.y)/2*r.height,w=o.l.offsetWidth/2+4;on=x>w&&x<r.width-w&&!(y-36<hd.bottom-r.top&&x-w<hd.right-r.left)&&!used.some(u=>Math.abs(u[0]-x)<u[2]+w&&Math.abs(u[1]-y)<36);if(on){used.push([x,y,w]);o.l.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`}}o.l.style.visibility=on?'visible':'hidden'}
+ R.render(S,cam)}
+function list(){for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.k===kind);const nw=kind==='new',L=T.filter(t=>!!t.isNew===nw).sort((a,b)=>nw?b.views-a.views:(b.money||0)-(a.money||0));
+ $('list').replaceChildren(...L.map(t=>{const b=el('button','row '+(nw?'new':'pay')+(sel===t.h?' on':''));b.dataset.h=t.h;b.append(el('b','',t.name),el('span','n',val(t)),el('small','',`Top recent video: ${t.big} (${sh(t.bigv)} views). Found by ${t.by}`),el('small','',t.join?'Join button':t.ok?'Checked':'Checking'));return b}));
+ $('cnt').textContent=T.length+' channels on the skyline';const by={};for(const t of T)by[t.by]=(by[t.by]||0)+1;$('team').replaceChildren(...Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const s=el('span');s.append(k+' ',el('b','',n));return s}))}
+function pick(h){sel=sel===h?null:h;list()}
+$('list').onclick=e=>{const b=e.target.closest('[data-h]');if(b)pick(b.dataset.h)};$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;list()}};
+function report(r){if(!r)return;$('rep').style.display='block';$('rh').textContent=r.headline;$('rl').textContent=r.lead;$('h').textContent=r.title||'The What If skyline';$('sub').textContent=r.sub||'';$('rt').replaceChildren(...r.points.map(p=>{const d=el('div');d.append(el('h3','',p.title));if(p.text)d.append(el('p','',p.text));const u=el('ul');for(const [a,b] of (p.rows||[]).map(x=>[x.k,x.v])){const li=el('li');li.append(el('span','',a));if(b)li.append(el('b','',b));u.append(li)}d.append(u);return d}))}
+boot();list();
+(async()=>{const db=await window.claude?.use?.('db').catch(()=>null);if(!db)return;db.collection('snaps').orderBy('n','desc').limit(1).onSnapshot(s=>{const d=s.docs[0]?.data();if(d){T=d.towers.map(t=>({...t}));sync();list()}},()=>{});db.doc('report/main').onSnapshot(s=>{if(s.exists)report(s.data())},()=>{})})();
+}
+</script></body></html>

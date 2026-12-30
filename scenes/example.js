@@ -1,0 +1,6 @@
+import * as K from '../kit.js';
+const { kf, osc, on } = K; const dur = 3; let you, gran, tbl, arrow, stk, fx, dad, mom, gp;
+export default { dur, sfx: [[.2,"tap"],[.6,"clank"],[1,"cheer"],[1.5,"piano",523]],
+  build(S) { S.mood('warm'); S.add(K.kitchen()); you = S.add(K.person('kid')); gran = S.add(K.person('grandma', { apron: '#fff' })); dad = S.add(K.person('dad')); mom = S.add(K.person('mom')); gp = S.add(K.person('grandpa')); arrow = S.add(K.redArrow()); fx = S.add(K.burst()); stk = K.stick(1.2); gran.hold(stk); stk.rotation.x = 1.57; S.add(K.at(K.basket(), 1.6, 0, .6)); S.add(K.at(K.mop(), -1.7, 0, .4)); },
+  tick(t, S) { you.at(-.55, 0, .7, 25).idle(t, { head: [0, 15, 0], aR: kf(t, [[0, [6, 9, 12]], [2, [150, 20, 10]]]) }).face(t < 2 ? 'calm' : 'shock', t); gran.at(.6, 0, .4, -20).idle(t, { aR: [70 + osc(t, 1, 12), 10, 20] }).face(t < 4 ? 'sly' : 'grin', t); dad.at(-1.6, 0, -1.2, 10).walk(t).face('proud', t); mom.at(1.7, 0, -1.2, -10).idle(t).face('happy', t); gp.at(0, 0, -1.6).idle(t).face('angry', t); arrow.userData.follow(t, gran); fx.userData.go(t, 5, 0, 1.4, 1, 1);
+    K.shoot(S, t, [{ t: 0, pos: [0, 1.7, 6.5], pos2: [0, 1.6, 5.4], look: [0, 1.05, 0] }, { t: 4, pos: [1.4, 1.6, 3.2], look: [.6, 1.3, .4], fov: 30 }], dur); } };

@@ -1,0 +1,10 @@
+const fs=require('fs');const rd=f=>fs.readFileSync(f,'utf8').split('\n').filter(Boolean).map(JSON.parse);const X=JSON.parse(fs.readFileSync('true.json'));const Mo=JSON.parse(fs.readFileSync('money.json'));const V={};rd('verdict.jsonl').forEach(v=>V[v.h]=v);
+const seen=new Set();const F=rd('found.jsonl').filter(f=>!seen.has(f.h)&&seen.add(f.h)).map(f=>({...f,...X[f.h],money:f.money??Mo[f.h]?.m??null,isNew:/2026$/.test(X[f.h]?.joined||f.joined),V:V[f.h]}));
+const un=F.filter(f=>!f.V);const ok=F.filter(f=>f.V&&f.V.ok&&f.V.posting);
+const n=Math.round(Date.now()/1000);const tw=ok.map(f=>({h:f.h,name:f.h==='@histoire_a_ta_place'?'À ta place':f.name,by:f.by,joined:f.joined,isNew:f.isNew,views:f.views,money:f.money,v28:f.v28,subs:f.subs,big:f.h==='@ifnation-f4z'?'What If You Could Understand Every Language?':f.big,bigv:f.h==='@ifnation-f4z'?3470000:f.bigv,join:f.join,ok:true,posting:true}));
+fs.writeFileSync('/home/user/skyline/'+n+'.json',JSON.stringify({n,towers:tw,looked:F.length}));
+const m=tw.map(f=>f.money).filter(x=>x!=null).sort((a,b)=>a-b);const old=tw.filter(t=>!t.isNew),nw=tw.filter(t=>t.isNew);
+console.log({file:n,found:F.length,unchecked:un.length,passed:ok.length,stoppedButSame:F.filter(f=>f.V&&f.V.ok&&!f.V.posting).length,old:old.length,nw:nw.length,join:tw.filter(t=>t.join).length,withMoney:m.length,median:m[m.length>>1],ge1k:m.filter(x=>x>=1000).length,ge5k:m.filter(x=>x>=5000).length,ge10k:m.filter(x=>x>=10000).length,bad:tw.filter(t=>!t.views||!t.big||!t.bigv).map(t=>t.h)});
+const s=x=>x.toLocaleString('en-US');console.log(old.sort((a,b)=>(b.money||0)-(a.money||0)).slice(0,7).map(t=>t.name+' $'+s(t.money)+' join '+t.join).join('\n'));console.log('--\n'+nw.sort((a,b)=>b.views-a.views).slice(0,14).map(t=>t.name+' '+s(t.views)+' '+t.joined+' join '+t.join+' '+t.h).join('\n'));
+console.log('--join top\n'+tw.filter(t=>t.join).sort((a,b)=>(b.money||0)-(a.money||0)).slice(0,8).map(t=>t.name+' $'+t.money+' '+s(t.views)).join('\n'));
+console.log('money>=5k:',tw.filter(t=>t.money>=5000).sort((a,b)=>b.money-a.money).map(t=>t.name+' '+t.money).join(', '));

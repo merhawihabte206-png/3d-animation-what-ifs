@@ -1,0 +1,3 @@
+const fs=require('fs');const rd=f=>fs.readFileSync(f,'utf8').split('\n').filter(Boolean).map(JSON.parse);const V={};rd('verdict.jsonl').forEach(v=>V[v.h]=v);
+const re=/what if|wh?at would|if you|et si|\be se\b|y si|imagine|you(r|'re|’re)?\b|secretly|\bif\b|ماذا لو|لو /i;
+for(const f of rd('found.jsonl')){if(!V[f.h]?.ok||!V[f.h].posting)continue;const t=f.recent.map(r=>r.replace(/ \[.*$/,''));const k=t.filter(x=>re.test(x)).length;if(t.length<3||k/t.length<.7||['@whatifly_channel','@mozibility','@il29097','@otherling27','@ifroomfable','@alexsunclips','@descendstudio','@theclippingfiles03'].includes(f.h))console.log(`${f.h} ${k}/${t.length} $${f.money}: ${t.slice(0,6).map(x=>x.slice(0,58)).join(' ; ')}`)}
