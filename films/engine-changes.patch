@@ -1,0 +1,174 @@
+diff -ru -x __pycache__ orig/engine/audio/__init__.py engine/engine/audio/__init__.py
+--- a/engine/audio/__init__.py	2026-12-17 03:01:12.000000000 +0000
++++ b/engine/audio/__init__.py	2026-12-30 07:25:17.367211839 +0000
+@@ -143,6 +143,34 @@
+                 put(at, env * snow * (1 + 0.16 * band(t, 11, 32)), d)
+                 for i in range(18):
+                     rush(at + r(0.27, 1.76), r(0.043, 0.16), 57, 230, r(0.009, 0.058), d)
++        elif cue.startswith("piano:"):
++            f = 440 * 2 ** ((float(cue[6:]) - 69) / 12)
++            t = clock(1.7)
++            q = sum(osc(t, f * j * (1 + 0.0004 * j * j)) * np.exp(-t * (1.5 + 1.1 * j)) / j**1.35 for j in range(1, 7))
++            put(at, 0.085 * q * (1 - np.exp(-t / 0.002)) * np.minimum(1, (1.7 - t) * 6), 0.1)
++        elif cue == "cheer":
++            t = clock(2.6)
++            e = np.minimum(1, t / 0.22) * np.exp(-np.maximum(0, t - 0.9) / 0.62)
++            for d in (-1, 1):
++                q = band(t, 480, 1500) + 0.6 * band(t, 1500, 3400)
++                put(at, 0.034 * q * e * (1 + 0.4 * band(t, 3, 14)), d * 0.8)
++            for i in range(46):
++                rush(at + r(0.05, 1.9), 0.012, 900, 5200, r(0.012, 0.04), r(-0.9, 0.9), 0.0006)
++        elif cue == "clang":
++            for f, v, d in [(523, 0.05, 0.3), (1187, 0.045, 0.22), (1913, 0.03, 0.16), (3127, 0.02, 0.1)]:
++                note(at, f, v, d, 0.2)
++            rush(at, 0.02, 1500, 8000, 0.06, 0.2, 0.0005)
++        elif cue == "whoosh":
++            passing(at + 0.18, 0.5, 1500, 0.075)
++        elif cue == "pop":
++            t = clock(0.2)
++            put(at, osc(t, 300 + 900 * t / 0.05 * np.exp(-t / 0.05)) * 0.1 * gate(t, 0.002, 0.035))
++        elif cue == "tap":
++            rush(at, 0.03, 200, 1500, 0.11, 0.1, 0.0008)
++            note(at, 190, 0.05, 0.03, 0.1)
++        elif cue == "squeak":
++            t = clock(0.35)
++            put(at, 0.03 * osc(t, 1300 + 420 * np.sin(t * 21)) * gate(t, 0.02, 0.12))
+         else:
+             raise ValueError(f"Unknown sound cue: {cue}")
+     for dt, g in [(0.067, 0.098), (0.139, 0.086), (0.231, 0.039)]:
+diff -ru -x __pycache__ orig/engine/lighting/__init__.py engine/engine/lighting/__init__.py
+--- a/engine/lighting/__init__.py	2026-12-17 03:01:12.000000000 +0000
++++ b/engine/lighting/__init__.py	2026-12-30 07:26:16.644580724 +0000
+@@ -7,6 +7,8 @@
+     "noon": ((-0.697, 0.68, 0.221), 0.0, 0.0),
+     "dusk": ((0.856, 0.24, -0.35), 0.86, 0.24),
+     "night": ((0.45, 0.62, -0.64), 0.0, 0.94),
++    "sunny": ((-0.46, 0.6, 0.65), 0.0, 0.0),
++    "gold": ((-0.62, 0.42, 0.66), 0.62, 0.0),
+     "alpine": ((-0.824, 0.557, -0.105), 0.0, 0.0),
+ }
+ 
+diff -ru -x __pycache__ orig/engine/renderer/__init__.py engine/engine/renderer/__init__.py
+--- a/engine/renderer/__init__.py	2026-12-17 03:01:12.000000000 +0000
++++ b/engine/renderer/__init__.py	2026-12-30 07:25:17.367061882 +0000
+@@ -74,6 +74,10 @@
+     return letters, field, _load_texture(ctx, np.asarray(sign)[:, :, None])
+ 
+ 
++def size0(r):
++    return r.final.width
++
++
+ class Renderer:
+     def __init__(self, scene, width=540, words=()):
+         self.scene = scene
+@@ -82,7 +86,7 @@
+         self.h = width * 16 // 9
+         ctx = self.ctx = gl.create_standalone_context(require=330)
+         print(ctx.info["GL_RENDERER"], flush=True)
+-        size = {540: (810, 1440), 1080: (1350, 2400), 2160: (2700, 4800)}[width]
++        size = {540: (810, 1440), 1080: (945, 1680), 2160: (2700, 4800)}[width]
+         scale = 2 if width == 2160 else 1
+ 
+         def target():
+@@ -256,7 +260,7 @@
+         quick = any(a <= f / self.scene.fps <= b for a, b in shot.fast)
+         rush = any(a <= f / self.scene.fps <= b for a, b in shot.rush)
+         samples = (
+-            (10 if rush else 5 if quick else 2) if self.w == 540 else (20 if rush else 11 if quick else 5)
++            (10 if rush else 5 if quick else 2) if self.w == 540 else (4 if rush else 2 if quick else 1)
+         )
+         if self.w == 2160:
+             samples *= 2
+@@ -269,7 +273,7 @@
+         arr = np.frombuffer(self.final.read(components=3), dtype="u1").reshape(
+             self.final.height, self.final.width, 3
+         )
+-        frame = cv.resize(arr, (self.w, self.h), interpolation=cv.INTER_AREA)[::-1, :, ::-1].copy()
++        frame = cv.resize(arr, (self.w, self.h), interpolation=cv.INTER_AREA if self.w < size0(self) else cv.INTER_CUBIC)[::-1, :, ::-1].copy()
+ 
+         caption(frame, f / self.scene.fps + self.scene.audio_start, self.words)
+         return frame
+diff -ru -x __pycache__ orig/engine/renderer/shaders/costume.glsl engine/engine/renderer/shaders/costume.glsl
+--- a/engine/renderer/shaders/costume.glsl	2026-12-17 03:01:12.000000000 +0000
++++ b/engine/renderer/shaders/costume.glsl	2026-12-30 07:26:16.644949980 +0000
+@@ -111,7 +111,7 @@
+     vec3 eyeInk=palette[slot+7], lips=palette[slot+8];
+     vec2 e=q-vec2(.148,-.014);
+     bool worried=mood==2||mood==6;
+-    float slope=worried?-.38:mood==4?.43:.19;
++    float slope=worried?-.38:mood==4?.43:(who==16.&&(mood==1||mood==5||mood==0))?-.14:.19;
+     if(bar(e,vec2(-.076,.125-.076*slope),vec2(.074,.125+.074*slope))<.015)c=eyeInk;
+     if(mood==5||mood==3){
+         if(abs((mood==3?abs(e.y):e.y)-.018+.46*e.x)<.014&&abs(e.x)<.07)c=eyeInk;
+diff -ru -x __pycache__ orig/engine/renderer/shaders/finish.frag.glsl engine/engine/renderer/shaders/finish.frag.glsl
+--- a/engine/renderer/shaders/finish.frag.glsl	2026-12-17 03:01:12.000000000 +0000
++++ b/engine/renderer/shaders/finish.frag.glsl	2026-12-30 07:25:17.366860299 +0000
+@@ -12,9 +12,9 @@
+     vec2 r=vec2(.761,.649);
+     if(R>.00056){
+         float sum=1.;
+-        for(int i=0;i<16;i++){
++        for(int i=0;i<9;i++){
+             r=mat2(-.73737,.67549,-.67549,-.73737)*r;
+-            vec2 o=r*sqrt((float(i)+.5)/16.)*bokeh;
++            vec2 o=r*sqrt((float(i)+.5)/9.)*bokeh;
+             vec4 val=textureLod(source,uv+o,max(0.,log2(R/texel.y*.41+.01)));
+             float w=mix(.055,1.,smoothstep(.85,.98,val.a/center.a))*(1.+dot(val.rgb,val.rgb)*.8);
+             c+=val.rgb*w;sum+=w;
+@@ -25,14 +25,14 @@
+     float occ=0.;
+     float depth=center.a;
+     if(depth<68.){
+-        for(int i=0;i<12;i++){
++        for(int i=0;i<7;i++){
+             r=mat2(-.73737,.67549,-.67549,-.73737)*r;
+-            vec2 off=r*texel*exp2(mipOffset)*(3.+float(i)*1.47);
++            vec2 off=r*texel*exp2(mipOffset)*(3.+float(i)*2.5);
+             float dz=depth-textureLod(source,uv+off,0.).a;
+             float radius=depth*lens*length(off)*2.;
+             occ+=smoothstep(.31,1.84,dz/radius)*(1.-smoothstep(.105,.61,dz));
+         }
+-        c*=1.-vec3(.34,.306,.225)*occ/12.;
++        c*=1.-vec3(.34,.306,.225)*occ/7.;
+     }
+     vec3 bloom=vec3(0.);
+     for(int i=2;i<=7;i++){
+diff -ru -x __pycache__ orig/engine/renderer/shaders/model.frag.glsl engine/engine/renderer/shaders/model.frag.glsl
+--- a/engine/renderer/shaders/model.frag.glsl	2026-12-17 03:01:12.000000000 +0000
++++ b/engine/renderer/shaders/model.frag.glsl	2026-12-30 07:25:17.366583031 +0000
+@@ -199,7 +199,7 @@
+         float sh=1.;
+         if(k!=21&&k!=43){
+             sh=shadow(shade,solar*vec4(P,1.),.00041,.00063);
+-            if(k==20||k==40||k==41||k==44||k==24)
++            if(k==20||k==40||k==41||k==44||k==24||k>=100000)
+                 sh=min(sh,shadow(actor,localSun*vec4(P,1.),.00156,.00086));
+         }
+         if(k==20||k==24||k==40||k==43){
+@@ -273,6 +273,7 @@
+                 col=wood*(.95+.061*sin(61.*grain)+.043*sin(106.*grain));
+             }
+             if(k==45)col=navy;
++            if(k>=100000){int q=k>=400000?k-400000:k-100000;col=vec3(float((q>>12)&63),float((q>>6)&63),float(q&63))/63.;}
+             if(k==46)col=mix(vec3(.998,.462,.056),vec3(1.44,1.198,.596),sat(.58+Q.y));
+             if(k==47)col=mix(vec3(.83,.324,.193),vec3(1.,.887,.607),v)*(.96+.09*a+.041*sin(P.y*14.));
+             if(k==48||k==65){
+@@ -320,7 +321,7 @@
+                 col=mix(vec3(.56,.722,.95),vec3(1.03,1.028,1.),smoothstep(-.49,.86,nl))+.09*grit;
+                 if(v==1.)col*=.91+.084*smoothstep(1.52,3.67,Q.y);
+             }
+-            if(k!=72&&k!=73&&k!=71&&k!=69&&k!=46&&k!=52&&k!=61&&k!=68&&k!=48&&k!=65)
++            if(k<400000&&k!=72&&k!=73&&k!=71&&k!=69&&k!=46&&k!=52&&k!=61&&k!=68&&k!=48&&k!=65)
+                 col*=mix(vec3(.378,.339,.529),vec3(1.17,1.059,.929),(.22+.78*smoothstep(-.15,.62,nl))*sh);
+             if(k!=48&&k!=65)col+=.067*grit;
+         }
+@@ -356,7 +357,7 @@
+     if(k==20||k==24){
+         col+=snowShade*vec3(-.044,-.026,.065)*dawn;
+     }
+-    if((k==20||k==31||k==44||k==68)&&n.y>.56&&dist<140.){
++    if((k==20||k==31||k==44||k==68||k>=100000)&&n.y>.56&&dist<140.){
+         float occlusion=0.;
+         for(int i=0;i<count;i++){
+             vec3 a=pads[2*i],d=pads[2*i+1]-a;

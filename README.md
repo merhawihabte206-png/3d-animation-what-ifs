@@ -1,6 +1,6 @@
 # 3d-animation-what-ifs
 
-Five vertical "What if you…" Shorts as 3D cartoons. Every character, set and move is made in code with three.js. No real people and no AI-generated pictures or clips.
+Five vertical "What if you…" Shorts as 3D cartoons. Every character, set and move is made in code. No real people and no AI-generated pictures or clips.
 
 | # | Short | Story |
 |---|---|---|
@@ -10,7 +10,25 @@ Five vertical "What if you…" Shorts as 3D cartoons. Every character, set and m
 | 4 | The kitchen table | Mom's tapping game was piano practice |
 | 5 | Grandma's secret | She never went to church on Sundays |
 
-## Make a video
+## The films (current version)
+
+Everything is in `films/`. They are drawn with the [NoCodeHack animation engine](https://github.com/nocodehack/animation-engine) (Apache 2.0) at one fixed commit, with our own changes on top.
+
+```
+cd films && ./setup.sh                                  # gets the engine, adds our changes, kit and stories
+cd engine && .venv/bin/python render.py the-mop 4       # full size with voice, sound effects and music
+```
+
+You need Python 3.10+, ffmpeg and a virtual screen (`xvfb`). Each story folder also needs its `voice.mp3` (Brittany, recorded in Everygen), which is not in this repository. The pop-up captions ("faceless-challenge") are added in Everygen afterwards.
+
+- `films/stories/`: one folder per Short with its scene, storyboard, script and word times
+- `films/kit.py`: the cast, props, sets and red arrow
+- `films/BRIEF.md`: how to build one Short from start to end
+- `films/look.py`, `films/still.sh`: quick pictures of a scene
+- `films/render.py`, `films/splice.py`: the full video, or only the part that changed
+- `films/engine-changes.patch`: what we changed in the engine (colours, lights, faces and sounds)
+
+## First version (three.js, no longer used)
 
 You need Node, Python 3 with numpy, ffmpeg, and Playwright with Chromium.
 

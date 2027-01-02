@@ -7,3 +7,8 @@ start
 .env*
 *.pem
 *.key
+films/engine/
+engine.tgz
+.venv/
+voice.mp3
+__pycache__/
