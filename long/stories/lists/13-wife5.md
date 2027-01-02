@@ -1,0 +1,11 @@
+# Shot list for 13-wife5
+Format: shot number, the word it starts on (word#n as printed by words.py), then place/camera, then what happens.
+Letter 5, Catherine Howard (HOWARD, purple, small, a teenager). Gentle and quiet, no jokes about her, no blame on her. Places: study S, gallery G, hall O, bedroom B, chapel H. F.days((0,249),(.6,230),(99,230)). F.tag "CATHERINE HOWARD". Lights gold, then candle.
+1 Letter | close: envelope 5, purple O seal, opens softly. 2 Catherine | gallery: HOWARD in her frame, too big for her: she waves shyly.
+3 She (was a teenager) | HOWARD alone in the big hall, plays with a ribbon / dances a little on the carpet, tiny in a wide picture. 4 He (was forty-nine) | HENRY steps in next to her, a huge shadow; the size difference says everything; her dance stops.
+5 He#2 (married her the same day) | left: the two at the altar in the chapel, he beams, she looks at the floor. 6 his (top advisor was executed) | an empty chair at a council table, a black hat on it, one candle goes out. 7 That (was the vibe) | wide: bells and confetti at the left, guards taking away the empty chair at the right; HOWARD looks between both.
+8 Nobody (looked out for her) | hall: courtiers all turn their backs to her one after another, she stands alone in the middle; camera slowly goes back and up (h 3). 
+9 People (went digging) | RIZZLY and two courtiers search through drawers and a chest, papers fly. 10 And (they found one letter) | RIZZLY holds up one single small sheet to the candle; big shadow on the wall. 11 One#2 | close on the small sheet with a small heart on it.
+12 It's (still in the National Archives) | today: the same sheet under glass (box glass frame with a light), YOU in front, hand on the glass. stamp "STILL EXISTS" (.2,.2) .6.
+13 She#3 (never got to grow up) | the empty frame 5, purple cushion with a small crown, one candle, petals; very slow push; piano.
+14 Rule | YOU, quiet, holds sheet "RULE #5"; stamp "NEVER WRITE IT DOWN" yellow (.5,.13) .68 from "Never". 15 You (are holding a box) | YOU looks down: the chest in the arms, full of six letters. 16 of (letters) | close on YOU: surprised; the seal O letter on top of the box facing us; behind YOU the door handle moves / a shadow of a hat grows on the wall. SECRET ANNE: in shot 5 she sits in the back row with a hanky.

@@ -1,0 +1,12 @@
+# Facts in "What If Your GRANDMA Secretly Trapped You in an Elevator With Your CRUSH?"
+- Close-door button: National Elevator Industry told the New York Times that riders can't make the doors close faster since the 1990 disability law. https://www.cbsnews.com/boston/news/door-close-elevator-button-dont-work-placebo
+- Shaky bridge: Dutton & Aron 1974, Capilano bridge. 9 of the 18 men who took the number called, 2 of 16 on the safe bridge. Later scientists question the reason. https://en.wikipedia.org/wiki/Misattribution_of_arousal
+- Otis, New York Crystal Palace, 1854, rope cut, dropped a few inches. https://www.guinnessworldrecords.com/world-records/72451-first-safety-elevator-lift
+- Betty Lou Oliver, 75 storeys, 28 July 1945, age 20, still the record. https://guinnessworldrecords.com/world-records/73541-longest-fall-survived-in-a-lift-elevator
+- Jumping does not help. https://theconversation.com/ive-always-wondered-if-youre-in-a-falling-elevator-can-you-really-save-yourself-by-jumping-99597
+- Facing the wall: Candid Camera, "Face the Rear", 1962. https://www.openculture.com/2016/11/the-power-of-conformity-1962-episode-of-candid-camera-reveals-the-psychology-of-riding-elevators.html
+- Same food, more trust: Woolley & Fishbach, University of Chicago, 2016. https://www.npr.org/2017/02/02/512998465/why-eating-the-same-food-increases-peoples-trust-and-cooperation
+- Four seconds of silence: Koudenburg, Postmes, Gordijn 2011. https://www.nbcnews.com/health/body-odd/four-seconds-all-it-takes-silence-get-awkward-flna1C6437340
+- 36 questions: Aron and others 1997, about 45 minutes, one pair married. https://www.psychologicalscience.org/observer/fast-tracking-intimacy
+- Nicholas White, 41 hours, October 1999. https://abcnews.go.com/GMA/story?id=4693690
+- Roof hatch is for rescuers, stay inside, press the alarm. https://www.otis.com/en/us/w/5-steps-to-take-if-your-elevator-stops

@@ -1,0 +1,10 @@
+# Shot list for 20-okay
+Format: shot number, the word it starts on (word#n as printed by words.py), then place/camera, then what happens.
+Places: hall O (gold, celebration), bedroom B (candle), gallery G, garden A (sunny). F.days((0,0),(3,0)) then no more counter.
+1 You (did it) | YOU jumps (bob) with both arms up on the red carpet, confetti explosion, courtiers cheer. cheer sound. 2 Three (hundred and thirty-five days) | board "335" with a big red check/cross is thrown in the air by YOU; stamp "335 / 335" green (.5,.13).
+3 You#2 (never became number seven) | the gold board "7" hangs over an empty throne; YOU kicks it lightly, it falls. 4 Number#2 (six walked out alive) | garden: PARR walks through the gate into the sun with a suitcase, sunglasses-cool, YOU waves. 5 And#2 (your head is still on) | close YOU: touches the head left, right, top, pulls at it: holds. squeak, chime.
+6 The (jester bet on a week) | SOMERS behind his "1 WEEK" board, sinks slowly behind it. 7 Pay (up buddy) | YOU with an open hand in front of him, he pours a whole moneybag out, coins; YOU grins.
+8 And#3 (that seventh envelope) | bedroom, night, quiet: the chest opens by itself, light comes out; YOU looks in. 9 It#2 (isn't empty anymore) | close: envelope 7 in YOU's hands, something is in it now. 
+10 One (word) | YOU pulls out the sheet, we see only the back; face: surprised. 11 Okay | the sheet turns around to the camera: ("OKAY",) big. piano:60 + pop.
+12 So (who wrote) | slow push to YOU, thinking; the six letters spread on the floor around. 13 Four (of those wives were gone) | gallery: frames 1,2,3,5 empty with candles; 14 Number#3 (six was with you) | PARR in frame 6, or PARR and YOU side by side, she shakes her head: not me.
+15 So#2 (that only leaves one) | the camera goes slowly to frame 4: it is EMPTY, only the gold headdress ring/or nothing; then behind YOU's shoulder the red and gold gown comes into the picture, out of focus: only her hand with the gold cuff taps YOU's shoulder. Do NOT show her face.

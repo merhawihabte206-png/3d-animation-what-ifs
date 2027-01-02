@@ -1,0 +1,10 @@
+# Shot list for 18-garden
+Format: shot number, the word it starts on (word#n as printed by words.py), then place/camera, then what happens.
+Payoff comedy, big and loud. Place: garden_of_king A (sunny). HENRY and PARR sit together on the bench, YOU stands beside with a tray of cake. F.days((0,169),(.6,168),(99,168)).
+1 Next (day) | wide, sunny: everybody relaxed: HENRY laughs, PARR feeds him a grape (small ball), SOMERS juggles three balls. 2 But (nobody told Rizzly) | close YOU: stops chewing, looks to the right: oh no.
+3 He (marches in) | RIZZLY marches in front, behind him a block of guards (8-10 guards in 2-3 rows, pole=True for the front ones), steps in time, ground shakes; step sounds. 4 with (forty guards) | high camera (h 5), the block of guards fills the lawn; stamp "40 GUARDS" (.5,.13) .8.
+5 I (am here to arrest, Rizzly) | close RIZZLY with the scroll, proud, pointing. 6 the#2 (queen) | his view: HENRY, PARR, YOU on/near the bench, all look at him in total silence, PARR with a grape in the hand.
+7 KNAVE (Henry) | HENRY jumps up, face angry, close, each word a harder, closer shot: stamp "KNAVE!" yellow (.22,.2). 8 BEAST | closer, other side, "BEAST!" (.78,.2). 9 FOOL | extreme close, "FOOL!" (.5,.13); RIZZLY's hat blows off or he bends back in the wind.
+10 That's (the real quote) | YOU holds up the history book, pointing at the line; stamp "REAL QUOTE" (.5,.13) .8. 
+11 Forty#2 (guards) | the block of guards, all look at each other. 12 Turn (around) | all guards turn around at once (yaw ease), bump into each other. 13 Walk (of shame) | RIZZLY walks past them, head down, shoulders low, one guard pats his back; sad note piano:50.
+14 Rizzly#2 (just got cooked) | close RIZZLY with a cook's pan under him: COOK walks behind with a frying pan and a chef's hat in rhythm, little flames/steam over his head. 15 by (his own boss) | HENRY on the bench bites into the cake, PARR and YOU high-five behind his back; SECRET ANNE leans on the hedge and eats grapes watching like a movie.

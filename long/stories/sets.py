@@ -1,0 +1,31 @@
+import sys; sys.path.insert(0,'stories')
+from lineup import *
+T=time.time(); out=[]
+def P(name,world,draw,cam,light): out.append(pic(world,draw,cam,light,name="s_"+name,ext=14))
+def hall(m,t):
+    king_on_throne(m,t,expr="determined",hands=((-.9,2.3,.5),(1.3,2.9,1.3))); secret_anne(m,t,wave=1); actor(m,t,YOU,(-1.5,0,2.4),2.6,expr="surprised"); guard(m,t,(-4.3,0,-3),.2); guard(m,t,(4.2,0,-3),-.2,1); court(m,t,[(-6,0,-.2),(-7.6,0,.2),(8.5,0,0)],seed=0)
+P("hall",hall_of_king,hall,view(V(.9,2.6,-1),12.5,.05,.55),"gold")
+def bd(m,t): chest(m,(-4,0,1.5),1.); [envelope(m,V(-4,.95,1.5)+V((i-3.5)*.34,.1*(i%2),.1*i),i,tilt(-.35),.45) for i in range(1,7)]; fireplace(m,t,(9,0,-4.2)); actor(m,t,YOU,(-1.9,0,1.6),-.7,wear=("ruff",)); secret=actor(m,t,CLEVES,(3.4,0,-1.5),-.4)
+P("bed",bedroom,bd,view(V(-1.2,2.3,0),11.5,.1,.55),"night")
+def kr(m,t): fireplace(m,t,(-7,0,-4.2)); actor(m,t,HENRY,(-2.5,0,-.75),.2,seat=1.28,expr="sad"); actor(m,t,PARR,(.4,0,.3),-.8); actor(m,t,RIZZLY,(3.2,0,.2),-.8,expr="determined")
+P("king",kings_room,kr,view(V(-.9,2.3,-.5),11,0,.5),"gold")
+def gl(m,t): [actor(m,t,WIVES[n],frame_spot(n),0) for n in range(1,7)]; actor(m,t,YOU,(0,0,1.8),2.9)
+P("gallery",gallery,gl,view(V(0,2.6,-2),19,0,.6),"gold")
+def ct(m,t): actor(m,t,JUDGE,(-1.3,1,-3.7)); actor(m,t,JUDGE,(1.3,1,-3.7)); king_on_throne(m,t,(-6.5,-.5,1.45),yaw=.6); actor(m,t,ARAGON,(3,0,1),.6); court(m,t,[(7,0,-1.5),(8.5,0,-1.2),(7.8,0,0)],-.5)
+P("court",courtroom,ct,view(V(0,2.6,-1),14,0,.5),"gold")
+def kt(m,t): fireplace(m,t,(-5,0,-3.4)); fireplace(m,t,(5,0,-3.4)); [actor(m,t,COOK,(x,0,-1.4),0) for x in (-4,0,4)]; actor(m,t,YOU,(1.5,0,2),2.6)
+P("kitchen",palace_kitchen,kt,view(V(0,2.2,-1),12.5,0,.5),"gold")
+def tl(m,t): [actor(m,t,COURT[i],toilet_spot(i),0,seat=1.1) for i in (0,1,3,4,5)]; actor(m,t,YOU,toilet_spot(2),0,seat=1.1,expr="surprised"); actor(m,t,CLEVES,toilet_spot(6),0,seat=1.1)
+P("toilet",toilets,tl,view(V(0,2.,-2),14,0,.4),"noon")
+def co(m,t): actor(m,t,YOU,(0,0,0),-.4)
+P("corridor",corridor,co,view(V(0,2.2,-1),10,.2,.4),"gold")
+def gd(m,t): king_on_throne(m,t,(-3.2,-.95+.1,.55)); actor(m,t,PARR,(-1,0,0)); [guard(m,t,(3+i,0,-1),-.5,i) for i in range(3)]
+P("garden",garden_of_king,gd,view(V(0,2.6,0),14,0,.5),"sunny")
+def cs(m,t): actor(m,t,CLEVES,(-1,0,3)); coins(m,t,(-2.5,.5,3),.5); hearts(m,t,(1,2.5,3)); moneybag(m,(1.5,0,3))
+P("castle",castle,cs,view(V(0,3.4,1),15,0,.6),"sunny")
+def cp(m,t): actor(m,t,CLEVES,(0,0,1),0)
+P("chapel",chapel,cp,view(V(0,2.8,-1),12,0,.5),"alpine")
+def pr(m,t):
+    envelope(m,(-3.4,2.9,0),1); envelope(m,(-1.6,2.9,0),5); envelope(m,(.2,2.9,0),7); sheet(m,(1.9,2.6,0),("OKAY",)); scroll(m,(3.9,2.6,0),("ARREST","HER")); fan_cards(m,(-3.2,1.2,0),["A","K","Q"]); lute(m,V(-1.2,.9,0),V(-.4,1.9,0)); cushion(m,(1,.3,0)); crown_prop(m,(1,.7,0),.8); book(m,(2.7,.9,0)); shirt(m,(4.2,.9,0)); baby(m,(-4.6,.5,0)); candle(m,t,(-5.2,2.,0)); goblet(m,(5.4,2.3,0)); closestool(m,(6,0,0),.3)
+P("props",lambda m: ground(m,"#cfe0b0",(0,0,0),40,n=10),pr,view(V(.3,1.8,0),9.5,0,.3),"sunny")
+cv.imwrite("/home/user/long/ref/sets1.jpg",np.vstack([np.hstack(out[i:i+2]) for i in range(0,6,2)]),[1,88]); cv.imwrite("/home/user/long/ref/sets2.jpg",np.vstack([np.hstack(out[i:i+2]) for i in range(6,12,2)]),[1,88]); print(round(time.time()-T,1),"s")

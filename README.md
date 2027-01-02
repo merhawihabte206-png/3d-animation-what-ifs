@@ -28,6 +28,22 @@ You need Python 3.10+, ffmpeg and a virtual screen (`xvfb`). Each story folder a
 - `films/render.py`, `films/splice.py`: the full video, or only the part that changed
 - `films/engine-changes.patch`: what we changed in the engine (colours, lights, faces and sounds)
 
+## The long films and their Shorts (new)
+
+Everything is in `long/`: widescreen films of 8 to 10 minutes, and vertical Shorts cut from the same stories.
+
+| Film | Length | Scenes |
+|---|---|---|
+| What If Henry VIII Picked YOU as Wife #7? | 9:42 | `01-pick` to `21-me` |
+| What If You Understood EVERY Language (Even Your Dog)? | 8:12 | `L01-door` to `L16-tag`, Shorts `V1` to `V6` |
+| What If Your GRANDMA Secretly Trapped You in an Elevator With Your CRUSH? | 8:34 | `E01-stuck` to `E17-paw` |
+
+- `long/stories/`: one folder per scene (`scene.py` and the second every word is said), the kits (`tudor.py`, `modern.py`, `lift.py`), the guides and the shot lists
+- `long/scripts/`: the scripts, and the source for every fact
+- `long/publish/`: titles, descriptions, chapters, pinned comments and the posting plan
+- `long/rend.py`, `soundtrack.py`, `modern_music.py`, `join.sh`: picture, our own music and sound, and the finished film
+- `long/setup.sh`: gets the engine and adds our changes. The voice recordings (`voice.wav`) are not in this repository.
+
 ## First version (three.js, no longer used)
 
 You need Node, Python 3 with numpy, ffmpeg, and Playwright with Chromium.
